@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lyrics Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #0f0f0f;
+            /* pure dark background */
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        /* Lyrics container */
+        
+        #lyrics {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        /* Lyrics animation */
+        
+        .line {
+            opacity: 0;
+            transition: opacity 2.5s ease-in;
+            margin: 6px 0;
+        }
+        
+        .line.show {
+            opacity: 1;
+        }
+        /* Heart animation */
+        
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            animation: floatUp linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(-110vh) scale(1.6);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="lyrics"></div>
+
+    <script>
+        /* Lyrics with custom duration per line (milliseconds) */
+        const lyrics = [{
+            text: "Do you think I have forgotten?",
+            delay: 4000
+        }, {
+            text: "Do you think I have forgotten?",
+            delay: 4000
+        }, {
+            text: "Do you think I have forgotten?",
+            delay: 4000
+        }, {
+            text: "About you?",
+            delay: 5000
+        }, {
+            text: "There was something 'bout you that now I can't remember",
+            delay: 4000
+        }, {
+            text: "It's the same damn thing that made my heart surrender",
+            delay: 4000
+        }, {
+            text: "And I miss you on a train, I miss you in the morning",
+            delay: 4000
+        }, {
+            text: "I never know what to think about",
+            delay: 4000
+        }, {
+            text: "I think about you (so don't let go)",
+            delay: 4000
+        }];
+
+        const container = document.getElementById("lyrics");
+        let totalDelay = 0;
+
+        lyrics.forEach(lineData => {
+            const line = document.createElement("div");
+            line.className = "line";
+            line.textContent = lineData.text;
+            container.appendChild(line);
+
+            setTimeout(() => {
+                line.classList.add("show");
+            }, totalDelay);
+
+            totalDelay += lineData.delay;
+        });
+
+        /* Heart generator */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "♡";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (12 + Math.random() * 22) + "px";
+            heart.style.animationDuration = (7 + Math.random() * 6) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 14000);
+        }
+
+        setInterval(createHeart, 450);
+    </script>
+
+</body>
+
+</html>
